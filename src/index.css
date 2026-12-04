@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  /* Paleta Oficial Educa Academic - Modo Claro */
+  --ea-smoke: 231 242 251;       /* #E7F2FB - Blanco humo */
+  --ea-smoke-deep: 214 230 245;
+  --ea-silver: 185 189 195;      /* #B9BDC3 - Plata */
+  --ea-marigold: 241 157 33;     /* #F19D21 - Cempasúchil */
+  --ea-marigold-hover: 221 139 18;
+  --ea-slate: 78 91 104;         /* #4E5B68 - Gris oscuro */
+  --ea-anthracite: 34 44 53;     /* #222C35 - Antracita */
+  --ea-surface: 255 255 255;     /* Superficie elevada */
+  --ea-glass-bg: 255 255 255 / 0.72;
+  --ea-glass-border: 185 189 195 / 0.65;
+  --ea-sidebar-bg: 34 44 53 / 0.94;
+}
+
+[data-theme='dark'] {
+  /* Paleta Oficial Educa Academic - Modo Oscuro Accesible */
+  --ea-smoke: 24 32 39;          /* Fondo base oscuro derivado de Antracita */
+  --ea-smoke-deep: 34 44 53;     /* #222C35 - Antracita */
+  --ea-silver: 78 91 104;        /* #4E5B68 - Gris oscuro para bordes en modo oscuro */
+  --ea-marigold: 241 157 33;     /* #F19D21 - Cempasúchil */
+  --ea-marigold-hover: 250 174 61;
+  --ea-slate: 185 189 195;       /* #B9BDC3 - Plata para texto secundario legible */
+  --ea-anthracite: 231 242 251;  /* #E7F2FB - Blanco humo para texto principal */
+  --ea-surface: 34 44 53;        /* #222C35 - Superficie de tarjetas oscuras */
+  --ea-glass-bg: 34 44 53 / 0.78;
+  --ea-glass-border: 185 189 195 / 0.25;
+  --ea-sidebar-bg: 20 27 33 / 0.96;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Nunito', 'Varela Round', system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--ea-smoke));
+    color: rgb(var(--ea-anthracite));
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Varela Round', 'Nunito', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  input,
+  textarea,
+  select {
+    color: rgb(var(--ea-anthracite));
+    background-color: rgb(var(--ea-surface) / 0.85);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--ea-slate) / 0.75);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: rgb(var(--ea-marigold));
+    box-shadow: 0 0 0 3px rgb(var(--ea-marigold) / 0.28);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Core */
+  .ea-card {
+    background-color: rgba(var(--ea-glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(var(--ea-glass-border));
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px rgba(34, 44, 53, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .ea-card-hover:hover {
+    border-color: rgb(var(--ea-marigold) / 0.6);
+    box-shadow: 0 14px 32px rgba(34, 44, 53, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .ea-glass-header {
+    background-color: rgba(var(--ea-glass-bg));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(var(--ea-glass-border));
+  }
+
+  .ea-sidebar {
+    background-color: rgba(var(--ea-sidebar-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #E7F2FB;
+  }
+
+  .ea-btn-primary {
+    background-color: #F19D21;
+    color: #222C35;
+    font-weight: 800;
+    border-radius: 9999px;
+    transition: background-color 160ms ease, transform 150ms ease, box-shadow 160ms ease;
+  }
+
+  .ea-btn-primary:hover {
+    background-color: #DD8B12;
+    box-shadow: 0 8px 20px rgba(241, 157, 33, 0.35);
+  }
+
+  .ea-btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .ea-btn-secondary {
+    background-color: rgba(var(--ea-glass-bg));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--ea-glass-border));
+    color: rgb(var(--ea-anthracite));
+    font-weight: 700;
+    border-radius: 9999px;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .ea-btn-secondary:hover {
+    background-color: rgb(var(--ea-smoke-deep));
+    border-color: rgb(var(--ea-slate));
+  }
+
+  .ea-banner {
+    background: linear-gradient(
+      125deg,
+      rgba(34, 44, 53, 0.92) 0%,
+      rgba(78, 91, 104, 0.88) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(231, 242, 251, 0.18);
+  }
+
+  .ea-nav-item {
+    color: rgba(231, 242, 251, 0.82);
+    border-radius: 9999px;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .ea-nav-item:hover:not(.ea-nav-active) {
+    background-color: rgba(78, 91, 104, 0.55);
+    color: #FFFFFF;
+  }
+
+  .ea-nav-active {
+    background-color: #F19D21;
+    color: #222C35;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(241, 157, 33, 0.35);
+  }
+}
+
+/* ==========================================================================
+   WCAG 2.1 AA — CLASES Y ATRIBUTOS GLOBALES DE ACCESIBILIDAD
+   ========================================================================== */
+
+/* 1. Visual: Alto Contraste */
+[data-high-contrast='true'] {
+  --ea-glass-bg: 255 255 255 / 0.98;
+  --ea-glass-border: 34 44 53 / 0.95;
+}
+
+[data-theme='dark'][data-high-contrast='true'] {
+  --ea-smoke: 12 16 20;
+  --ea-surface: 18 24 30;
+  --ea-glass-bg: 18 24 30 / 0.98;
+  --ea-glass-border: 241 157 33 / 0.9;
+  --ea-anthracite: 255 255 255;
+}
+
+[data-high-contrast='true'] .ea-card,
+[data-high-contrast='true'] .ea-glass-header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-width: 2px !important;
+}
+
+/* 2. Visual: Mayor Espaciado de Texto (WCAG 1.4.12) */
+[data-text-spacing='true'] body,
+[data-text-spacing='true'] p,
+[data-text-spacing='true'] span,
+[data-text-spacing='true'] li,
+[data-text-spacing='true'] input,
+[data-text-spacing='true'] textarea {
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.75 !important;
+}
+
+/* 3. Motriz: Indicadores de Foco Reforzados */
+[data-enhanced-focus='true'] *:focus-visible,
+[data-enhanced-focus='true'] button:focus,
+[data-enhanced-focus='true'] a:focus,
+[data-enhanced-focus='true'] input:focus,
+[data-enhanced-focus='true'] select:focus,
+[data-enhanced-focus='true'] textarea:focus {
+  outline: 3px solid #F19D21 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(34, 44, 53, 0.35) !important;
+}
+
+/* 4. Motriz: Áreas de Clic Ampliadas (min 48x48px) */
+[data-large-targets='true'] button,
+[data-large-targets='true'] a,
+[data-large-targets='true'] select,
+[data-large-targets='true'] input[type='checkbox'],
+[data-large-targets='true'] input[type='radio'] {
+  min-height: 46px;
+}
+
+[data-large-targets='true'] .ea-nav-item {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+/* 5. Cognitiva: Modo Lectura Enfocada (oculta paneles secundarios/distracciones) */
+[data-focus-reading='true'] .ea-distraction {
+  display: none !important;
+}
+
+/* 6. Cognitiva: Tipografía Legible para Dislexia */
+[data-dyslexia-font='true'] body,
+[data-dyslexia-font='true'] h1,
+[data-dyslexia-font='true'] h2,
+[data-dyslexia-font='true'] h3,
+[data-dyslexia-font='true'] h4,
+[data-dyslexia-font='true'] p,
+[data-dyslexia-font='true'] button,
+[data-dyslexia-font='true'] input {
+  font-family: 'Verdana', 'Tahoma', 'Trebuchet MS', sans-serif !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.65 !important;
+}
+
+/* 7. Cognitiva: Fondos de Bajo Deslumbramiento */
+[data-low-glare='true'] {
+  --ea-smoke: 215 227 238;
+  --ea-surface: 232 240 247;
+  --ea-glass-bg: 232 240 247 / 0.88;
+}
+
+[data-theme='dark'][data-low-glare='true'] {
+  --ea-smoke: 30 38 46;
+  --ea-surface: 40 50 60;
+  --ea-glass-bg: 40 50 60 / 0.9;
+}
+
+/* 8. Cognitiva: Reducir Animaciones (Reduce Motion) */
+[data-reduce-motion='true'] *,
+[data-reduce-motion='true'] *::before,
+[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
